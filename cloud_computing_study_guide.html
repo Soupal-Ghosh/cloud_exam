@@ -1,0 +1,646 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent}
+.wrap{display:flex;gap:0;min-height:600px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.sidebar{width:220px;flex-shrink:0;background:var(--color-background-secondary);border-right:0.5px solid var(--color-border-tertiary);padding:12px 0;overflow-y:auto;max-height:700px}
+.sidebar-title{font-size:11px;font-weight:500;color:var(--color-text-tertiary);padding:8px 16px 4px;text-transform:uppercase;letter-spacing:.06em}
+.nav-btn{display:flex;align-items:center;gap:8px;width:100%;padding:8px 16px;background:none;border:none;text-align:left;cursor:pointer;font-size:13px;color:var(--color-text-secondary);border-radius:0;transition:all .15s;line-height:1.3}
+.nav-btn:hover{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-btn.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;border-left:2px solid #534AB7}
+.nav-btn .num{font-size:11px;color:var(--color-text-tertiary);min-width:16px}
+.content{flex:1;padding:28px 32px;overflow-y:auto;max-height:700px}
+.section{display:none}
+.section.active{display:block}
+.section h1{font-size:20px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary)}
+.section .subtitle{font-size:13px;color:var(--color-text-secondary);margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--color-border-tertiary)}
+h2{font-size:16px;font-weight:500;margin:24px 0 10px;color:var(--color-text-primary)}
+h3{font-size:14px;font-weight:500;margin:16px 0 8px;color:var(--color-text-primary)}
+p{font-size:14px;line-height:1.7;color:var(--color-text-secondary);margin-bottom:10px}
+.card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:14px 16px;margin-bottom:12px}
+.card h3{margin-top:0;font-size:13px;color:var(--color-text-primary)}
+.card p{font-size:13px;margin-bottom:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;margin:2px 2px 8px 0}
+.tag-p{background:#EEEDFE;color:#3C3489}
+.tag-t{background:#E1F5EE;color:#085041}
+.tag-a{background:#FAEEDA;color:#633806}
+.tag-r{background:#FCEBEB;color:#791F1F}
+.tag-b{background:#E6F1FB;color:#0C447C}
+.tag-g{background:#EAF3DE;color:#27500A}
+.kv{display:flex;gap:8px;margin-bottom:8px;font-size:13px}
+.kv .k{font-weight:500;min-width:120px;color:var(--color-text-primary)}
+.kv .v{color:var(--color-text-secondary);line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
+th{text-align:left;padding:8px 10px;background:var(--color-background-secondary);font-weight:500;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+td{padding:8px 10px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);line-height:1.5}
+.tip{background:#EEEDFE;border-left:3px solid #534AB7;padding:10px 14px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;margin:12px 0;font-size:13px;color:#3C3489}
+.warn{background:#FAEEDA;border-left:3px solid #BA7517;padding:10px 14px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;margin:12px 0;font-size:13px;color:#633806}
+.danger{background:#FCEBEB;border-left:3px solid #A32D2D;padding:10px 14px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;margin:12px 0;font-size:13px;color:#791F1F}
+.success{background:#EAF3DE;border-left:3px solid #3B6D11;padding:10px 14px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;margin:12px 0;font-size:13px;color:#27500A}
+ul,ol{padding-left:18px;margin-bottom:10px}
+li{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:2px}
+li strong{color:var(--color-text-primary);font-weight:500}
+.progress{width:100%;height:4px;background:var(--color-background-secondary);border-radius:2px;margin-bottom:24px}
+.progress-bar{height:4px;background:#534AB7;border-radius:2px;transition:width .3s}
+code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 5px;border-radius:3px;color:var(--color-text-primary)}
+</style>
+
+<h2 class="sr-only">Cloud Computing comprehensive study guide with 9 topic sections</h2>
+<div class="wrap">
+<div class="sidebar">
+  <div class="sidebar-title">Topics</div>
+  <button class="nav-btn active" onclick="show(0)"><span class="num">01</span>Distributed Computing</button>
+  <button class="nav-btn" onclick="show(1)"><span class="num">02</span>Cloud Fundamentals</button>
+  <button class="nav-btn" onclick="show(2)"><span class="num">03</span>Virtualization</button>
+  <button class="nav-btn" onclick="show(3)"><span class="num">04</span>Resource Management</button>
+  <button class="nav-btn" onclick="show(4)"><span class="num">05</span>Cloud Systems</button>
+  <button class="nav-btn" onclick="show(5)"><span class="num">06</span>MapReduce & HDFS</button>
+  <button class="nav-btn" onclick="show(6)"><span class="num">07</span>Security</button>
+  <button class="nav-btn" onclick="show(7)"><span class="num">08</span>IDS & SecaaS</button>
+  <button class="nav-btn" onclick="show(8)"><span class="num">09</span>Trust & Identity</button>
+</div>
+
+<div class="content">
+
+<!-- SECTION 0: Distributed Computing -->
+<div class="section active" id="s0">
+<div class="progress"><div class="progress-bar" style="width:11%"></div></div>
+<h1>Distributed Computing & Enabling Technologies</h1>
+<div class="subtitle">The foundation of cloud computing — understanding how distributed systems work and what technologies enable them.</div>
+
+<h2>What is Distributed Computing?</h2>
+<p>A distributed system is a collection of independent computers that appears to its users as a single coherent system. Nodes communicate via a network and coordinate their actions by passing messages.</p>
+
+<div class="grid2">
+<div class="card"><h3>Key Characteristics</h3><p>Concurrency, lack of a global clock, independent failures of components, resource sharing across network.</p></div>
+<div class="card"><h3>Goals</h3><p>Resource sharing, openness, scalability, fault tolerance, transparency, and performance.</p></div>
+</div>
+
+<h2>Enabling Technologies</h2>
+<div class="grid3">
+<div class="card"><h3><span class="tag tag-p">Network</span></h3><p>High-speed LANs, WANs, and the Internet enable node communication and data transfer.</p></div>
+<div class="card"><h3><span class="tag tag-t">Middleware</span></h3><p>Software layer (CORBA, RPC, RMI) that abstracts the heterogeneity of hardware and OS.</p></div>
+<div class="card"><h3><span class="tag tag-a">Web Services</span></h3><p>SOAP, REST, WSDL — standards enabling interoperability over HTTP for distributed apps.</p></div>
+<div class="card"><h3><span class="tag tag-b">Grid Computing</span></h3><p>Coordinating distributed resources across organizations for large-scale computation (scientific).</p></div>
+<div class="card"><h3><span class="tag tag-g">Cluster Computing</span></h3><p>Tightly coupled nodes (LAN) working as a single system — high availability and HPC.</p></div>
+<div class="card"><h3><span class="tag tag-r">P2P Computing</span></h3><p>Decentralized model where each peer is both client and server (e.g., BitTorrent, Napster).</p></div>
+</div>
+
+<h2>CAP Theorem (Brewer's Theorem)</h2>
+<p>A distributed system can guarantee at most <strong>two</strong> of these three properties simultaneously:</p>
+<div class="grid3">
+<div class="card"><h3>Consistency</h3><p>Every read receives the most recent write.</p></div>
+<div class="card"><h3>Availability</h3><p>Every request receives a response (not guaranteed to be the latest).</p></div>
+<div class="card"><h3>Partition Tolerance</h3><p>System continues despite network partitions between nodes.</p></div>
+</div>
+<div class="tip">Exam tip: Cloud systems typically sacrifice Consistency for AP (e.g., Amazon DynamoDB) or Availability for CP (e.g., HBase). Real-world networks always have partitions, so PT is usually required.</div>
+
+<h2>Challenges in Distributed Systems</h2>
+<ul>
+<li><strong>Heterogeneity:</strong> Different hardware, OS, programming languages, network protocols.</li>
+<li><strong>Openness:</strong> System should be extensible and re-implementable.</li>
+<li><strong>Security:</strong> Shared resources and open networks introduce vulnerabilities.</li>
+<li><strong>Scalability:</strong> System must remain effective as load/nodes increase.</li>
+<li><strong>Failure Handling:</strong> Partial failures must not crash the whole system.</li>
+<li><strong>Transparency:</strong> Hide distribution from users (access, location, replication, failure).</li>
+</ul>
+</div>
+
+<!-- SECTION 1: Cloud Fundamentals -->
+<div class="section" id="s1">
+<div class="progress"><div class="progress-bar" style="width:22%"></div></div>
+<h1>Cloud Fundamentals</h1>
+<div class="subtitle">Definition, evolution, architecture, deployment models, and service models of cloud computing.</div>
+
+<h2>NIST Definition of Cloud Computing</h2>
+<p>Cloud computing is a model for enabling ubiquitous, convenient, <strong>on-demand</strong> network access to a shared pool of configurable computing resources (networks, servers, storage, applications, services) that can be rapidly provisioned and released with minimal management effort.</p>
+
+<h2>Five Essential Characteristics (NIST)</h2>
+<div class="grid2">
+<div class="card"><h3>On-demand self-service</h3><p>Users provision resources automatically without human interaction with service provider.</p></div>
+<div class="card"><h3>Broad network access</h3><p>Capabilities available over the network via standard mechanisms (phones, tablets, laptops).</p></div>
+<div class="card"><h3>Resource pooling</h3><p>Multi-tenant model — resources dynamically assigned and reassigned. Location independence.</p></div>
+<div class="card"><h3>Rapid elasticity</h3><p>Scale up/down quickly (auto-scaling). Appears unlimited to the consumer.</p></div>
+<div class="card"><h3>Measured service</h3><p>Resource usage monitored, controlled, and reported — pay-per-use billing model.</p></div>
+</div>
+
+<h2>Service Models</h2>
+<table>
+<tr><th>Model</th><th>What you manage</th><th>Provider manages</th><th>Examples</th></tr>
+<tr><td><strong>IaaS</strong> — Infrastructure as a Service</td><td>OS, middleware, apps, data</td><td>Servers, storage, networking, hypervisor</td><td>AWS EC2, Azure VMs, Google Compute</td></tr>
+<tr><td><strong>PaaS</strong> — Platform as a Service</td><td>Applications, data</td><td>OS, middleware, runtime, servers</td><td>Google App Engine, Heroku, Azure App Service</td></tr>
+<tr><td><strong>SaaS</strong> — Software as a Service</td><td>Nothing (just use)</td><td>Everything</td><td>Gmail, Salesforce, Office 365</td></tr>
+</table>
+<div class="tip">Memory trick: IaaS = I rent the house. PaaS = I rent a furnished apartment. SaaS = I stay in a hotel.</div>
+
+<h2>Deployment Models</h2>
+<div class="grid2">
+<div class="card"><h3><span class="tag tag-b">Public Cloud</span></h3><p>Infrastructure owned by cloud provider, available to general public. Cost-effective, scalable. E.g., AWS, Azure, GCP.</p></div>
+<div class="card"><h3><span class="tag tag-p">Private Cloud</span></h3><p>Dedicated infrastructure for a single organization. Greater control and security. Expensive. E.g., OpenStack.</p></div>
+<div class="card"><h3><span class="tag tag-a">Hybrid Cloud</span></h3><p>Combination of public + private clouds that remain distinct but share data and apps. Best of both worlds.</p></div>
+<div class="card"><h3><span class="tag tag-g">Community Cloud</span></h3><p>Shared among several organizations with common concerns (security, compliance). E.g., government cloud.</p></div>
+</div>
+
+<h2>Cloud Architecture Layers</h2>
+<ul>
+<li><strong>Physical Layer:</strong> Actual hardware — servers, storage, networking equipment in data centers.</li>
+<li><strong>Virtualization Layer:</strong> Hypervisors create virtual machines from physical resources.</li>
+<li><strong>Cloud Platform Layer:</strong> Middleware, development tools, databases — PaaS tier.</li>
+<li><strong>Application Layer:</strong> SaaS applications that end users interact with.</li>
+<li><strong>Management Layer:</strong> Orchestration, monitoring, billing, security, APIs.</li>
+</ul>
+
+<h2>Evolution of Cloud Computing</h2>
+<div class="kv"><div class="k">1960s — Time-sharing</div><div class="v">Multiple users share mainframe resources simultaneously</div></div>
+<div class="kv"><div class="k">1990s — ASPs</div><div class="v">Application Service Providers deliver software over internet</div></div>
+<div class="kv"><div class="k">1999 — Salesforce</div><div class="v">First mainstream SaaS CRM delivered via browser</div></div>
+<div class="kv"><div class="k">2002 — AWS</div><div class="v">Amazon Web Services launched as internal platform, then public</div></div>
+<div class="kv"><div class="k">2006 — EC2/S3</div><div class="v">Amazon EC2 and S3 launch — modern IaaS cloud born</div></div>
+<div class="kv"><div class="k">2008 — Google App Engine</div><div class="v">PaaS model emerges for hosting web apps</div></div>
+<div class="kv"><div class="k">2010+ — Mainstream</div><div class="v">Azure, OpenStack, hybrid cloud, containers (Docker, Kubernetes)</div></div>
+</div>
+
+<!-- SECTION 2: Virtualization -->
+<div class="section" id="s2">
+<div class="progress"><div class="progress-bar" style="width:33%"></div></div>
+<h1>Virtualization</h1>
+<div class="subtitle">Creating virtual versions of hardware, OS, storage, and networks — the core enabling technology of cloud computing.</div>
+
+<h2>What is Virtualization?</h2>
+<p>Virtualization is the creation of a virtual (rather than actual) version of something, such as a server, OS, storage device, or network resource. It abstracts physical hardware, allowing multiple virtual machines (VMs) to run on one physical machine.</p>
+
+<h2>Types of Virtualization</h2>
+<div class="grid2">
+<div class="card"><h3>Full Virtualization</h3><p>Guest OS runs unmodified. Hypervisor translates all privileged instructions. Slower but no OS changes needed. E.g., VMware ESXi, VirtualBox.</p></div>
+<div class="card"><h3>Para-virtualization</h3><p>Guest OS is modified to use hypercalls instead of privileged instructions. Faster than full virtualization. E.g., Xen (classic).</p></div>
+<div class="card"><h3>Hardware-assisted (HVM)</h3><p>CPU extensions (Intel VT-x, AMD-V) handle privilege mode — near-native performance without OS modification. E.g., KVM, modern Xen.</p></div>
+<div class="card"><h3>OS-level (Containers)</h3><p>Single OS kernel, multiple isolated user spaces. Lightweight, no full OS per instance. E.g., Docker, LXC.</p></div>
+</div>
+
+<h2>Hypervisor (VMM) Architectures</h2>
+<table>
+<tr><th>Type</th><th>Description</th><th>Pros</th><th>Examples</th></tr>
+<tr><td><strong>Type 1 (Bare-metal)</strong></td><td>Runs directly on hardware. No host OS.</td><td>High performance, used in data centers</td><td>VMware ESXi, Xen, KVM, Hyper-V</td></tr>
+<tr><td><strong>Type 2 (Hosted)</strong></td><td>Runs on top of host OS like a regular application.</td><td>Easy to install, good for dev/test</td><td>VirtualBox, VMware Workstation</td></tr>
+</table>
+
+<h2>VMM/Hypervisor Internals</h2>
+<ul>
+<li><strong>CPU Virtualization:</strong> VMM intercepts and emulates privileged instructions (trap-and-emulate). Hardware VT-x/AMD-V adds extra privilege rings.</li>
+<li><strong>Memory Virtualization:</strong> Shadow page tables map guest virtual → guest physical → host physical. Hardware EPT/NPT (2nd-level address translation) does this in hardware.</li>
+<li><strong>I/O Virtualization:</strong> VMM intercepts I/O calls. Full virt = software emulation. Para-virt = guest uses frontend/backend drivers. SR-IOV = direct hardware access.</li>
+<li><strong>Device Emulation:</strong> VMM presents virtual devices (NICs, disks) to guest OS regardless of physical hardware.</li>
+</ul>
+
+<h2>Issues with Virtualization</h2>
+<div class="grid2">
+<div class="card"><h3>Performance Overhead</h3><p>Trap-and-emulate, memory translation, and I/O virtualization add latency and CPU overhead compared to bare-metal.</p></div>
+<div class="card"><h3>Security Risks</h3><p>VM escape attacks, side-channel attacks (Spectre/Meltdown), compromised hypervisor affects all VMs.</p></div>
+<div class="card"><h3>Live Migration Complexity</h3><p>Moving running VMs across physical hosts requires memory copying, maintaining network connections, storage coherence.</p></div>
+<div class="card"><h3>Licensing Issues</h3><p>Many software licenses are tied to physical hardware — virtualization complicates compliance.</p></div>
+</div>
+
+<h2>Virtualization of Data Centers</h2>
+<p>Data center virtualization abstracts the entire data center — compute, storage, networking — into software-defined resources:</p>
+<ul>
+<li><strong>SDN (Software Defined Networking):</strong> Separates control plane from data plane — network behavior programmed centrally.</li>
+<li><strong>SDS (Software Defined Storage):</strong> Abstracts physical storage into a pool (e.g., Ceph, VSAN).</li>
+<li><strong>SDDC (Software Defined Data Center):</strong> All infrastructure as virtual services, orchestrated by software.</li>
+<li><strong>NFV (Network Function Virtualization):</strong> Network functions (firewall, load balancer) run as software on VMs.</li>
+</ul>
+
+<h2>Multi-tenancy Issues</h2>
+<ul>
+<li><strong>Data Isolation:</strong> Tenant data must be logically separated — one tenant must never access another's data.</li>
+<li><strong>Performance Isolation (Noisy Neighbor):</strong> One tenant's heavy usage can degrade others' performance.</li>
+<li><strong>Security:</strong> Shared infrastructure increases attack surface — VM escape, side-channel attacks.</li>
+<li><strong>Compliance:</strong> Regulatory data residency requirements (GDPR) conflict with shared infrastructure.</li>
+<li><strong>Resource Fairness:</strong> Ensuring fair allocation of CPU, memory, network, and storage among all tenants.</li>
+</ul>
+<div class="warn">Exam focus: Noisy neighbor problem and data isolation in multi-tenant clouds are common exam questions.</div>
+</div>
+
+<!-- SECTION 3: Resource Management -->
+<div class="section" id="s3">
+<div class="progress"><div class="progress-bar" style="width:44%"></div></div>
+<h1>Resource Management & Load Balancing</h1>
+<div class="subtitle">Efficiently managing virtual resources, dynamic provisioning, scheduling, SLA compliance, and distributing workloads.</div>
+
+<h2>Distributed Management of Virtual Infrastructures</h2>
+<p>Managing physical and virtual resources across a data center requires automated tools that can monitor resource utilization, provision new VMs, migrate workloads, and ensure SLA compliance — all dynamically and at scale.</p>
+
+<h2>Server Consolidation</h2>
+<p>Running multiple underutilized VMs on fewer physical servers to improve utilization and reduce costs:</p>
+<ul>
+<li><strong>Problem it solves:</strong> Traditional data centers have 5–15% server utilization — massive waste.</li>
+<li><strong>Bin-packing:</strong> Placing VMs onto physical servers like items into boxes — NP-hard optimization problem.</li>
+<li><strong>Benefits:</strong> Lower OPEX (power, cooling), reduced physical footprint, easier management.</li>
+<li><strong>Risk:</strong> Consolidation too aggressive → resource contention, noisy neighbor, reduced fault isolation.</li>
+</ul>
+
+<h2>Dynamic Provisioning & Resource Management</h2>
+<div class="grid2">
+<div class="card"><h3>Auto-scaling</h3><p>Automatically add/remove VMs based on demand metrics (CPU%, memory, request rate). Reactive (threshold-based) or predictive (ML-based).</p></div>
+<div class="card"><h3>Live Migration</h3><p>Move a running VM from one physical host to another with minimal downtime (pre-copy memory migration). Used for maintenance, load balancing.</p></div>
+<div class="card"><h3>Dynamic Reconfiguration</h3><p>Adjusting VM resource allocations (vCPUs, RAM, disk) at runtime without rebooting — balloon drivers, hot-plug.</p></div>
+<div class="card"><h3>Resource Reservation</h3><p>Guaranteeing minimum resources to critical VMs regardless of overall load (CPU reservations, memory guarantees).</p></div>
+</div>
+
+<h2>Resource Optimization Goals</h2>
+<ul>
+<li><strong>Energy efficiency:</strong> Consolidate VMs, power off idle servers (DVFS — Dynamic Voltage/Frequency Scaling).</li>
+<li><strong>Performance:</strong> Ensure latency/throughput SLAs — avoid under-provisioning.</li>
+<li><strong>Cost:</strong> Minimize resource over-provisioning (over-provisioning wastes money).</li>
+<li><strong>Fairness:</strong> Equal resource access for equal-priority tenants.</li>
+</ul>
+
+<h2>Scheduling Techniques for Advance Reservation</h2>
+<table>
+<tr><th>Technique</th><th>Description</th></tr>
+<tr><td><strong>Best-effort Scheduling</strong></td><td>No guarantees; resources allocated when available. Used for batch jobs.</td></tr>
+<tr><td><strong>Advance Reservation (AR)</strong></td><td>Resources reserved for specific future time windows. Critical for HPC and deadline-driven workloads.</td></tr>
+<tr><td><strong>Earliest Deadline First (EDF)</strong></td><td>Schedule tasks by their deadline — tasks nearing deadlines get priority.</td></tr>
+<tr><td><strong>Gang Scheduling</strong></td><td>All processes of a parallel job run simultaneously on different processors.</td></tr>
+<tr><td><strong>Backfilling</strong></td><td>Short jobs are inserted into gaps left by reserved slots without delaying reserved jobs.</td></tr>
+</table>
+
+<h2>Capacity Management & SLA</h2>
+<p><strong>SLA (Service Level Agreement)</strong> defines guaranteed performance metrics between provider and customer:</p>
+<div class="grid3">
+<div class="card"><h3>Availability SLA</h3><p>Uptime guarantee (e.g., 99.9% = 8.7 hrs downtime/year). Measured monthly.</p></div>
+<div class="card"><h3>Performance SLA</h3><p>Response time, throughput thresholds. E.g., API latency < 200ms at p99.</p></div>
+<div class="card"><h3>Penalties</h3><p>Provider gives service credits for SLA violations. Incentivizes reliability.</p></div>
+</div>
+<p>Capacity management predicts future demand and pre-provisions resources to avoid SLA violations.</p>
+
+<h2>Load Balancing Techniques</h2>
+<table>
+<tr><th>Algorithm</th><th>How It Works</th><th>Best For</th></tr>
+<tr><td><strong>Round Robin</strong></td><td>Distributes requests sequentially across servers in a cycle</td><td>Identical servers, uniform requests</td></tr>
+<tr><td><strong>Weighted Round Robin</strong></td><td>More powerful servers get more requests proportionally</td><td>Heterogeneous server pools</td></tr>
+<tr><td><strong>Least Connections</strong></td><td>New request goes to server with fewest active connections</td><td>Varying request durations</td></tr>
+<tr><td><strong>Least Response Time</strong></td><td>Routes to server with lowest response time + fewest connections</td><td>Performance-sensitive apps</td></tr>
+<tr><td><strong>IP Hash</strong></td><td>Client IP determines server — ensures session persistence</td><td>Stateful applications</td></tr>
+<tr><td><strong>Resource-based</strong></td><td>Routes based on actual CPU/memory metrics from each server</td><td>Dynamic heterogeneous loads</td></tr>
+<tr><td><strong>Random</strong></td><td>Randomly picks a server — simple but suboptimal</td><td>Very uniform workloads</td></tr>
+</table>
+<div class="tip">Exam tip: Know the difference between static algorithms (Round Robin) and dynamic ones (Least Connections, Resource-based). Dynamic algorithms are better for cloud workloads.</div>
+</div>
+
+<!-- SECTION 4: Cloud Systems -->
+<div class="section" id="s4">
+<div class="progress"><div class="progress-bar" style="width:55%"></div></div>
+<h1>Cloud Computing Systems</h1>
+<div class="subtitle">Amazon EC2 & S3, Google App Engine, Microsoft Azure — architecture, features, and comparisons.</div>
+
+<h2>Amazon Web Services (AWS)</h2>
+<h3>Amazon EC2 (Elastic Compute Cloud)</h3>
+<ul>
+<li><strong>What:</strong> IaaS virtual server service. Provides resizable compute capacity.</li>
+<li><strong>Instances:</strong> Virtual servers with configurable CPU, RAM, OS. Types: General (t3, m5), Compute (c5), Memory (r5), GPU (p3), Storage (i3).</li>
+<li><strong>AMI (Amazon Machine Image):</strong> Template for launching instances — OS, app server, apps pre-installed.</li>
+<li><strong>Pricing:</strong> On-demand (per hour), Reserved (1–3 year commitment, up to 75% off), Spot (bid on spare capacity — cheapest, interruptible).</li>
+<li><strong>Security Groups:</strong> Virtual firewall controlling inbound/outbound traffic to instances.</li>
+<li><strong>Elastic IPs:</strong> Static IPv4 addresses that can be re-mapped between instances.</li>
+<li><strong>Auto Scaling + ELB:</strong> Automatically scale instances and distribute traffic.</li>
+</ul>
+
+<h3>Amazon S3 (Simple Storage Service)</h3>
+<ul>
+<li><strong>Object storage:</strong> Store objects (files) in buckets. Objects up to 5 TB. Unlimited storage.</li>
+<li><strong>Durability:</strong> 99.999999999% (11 nines) — data replicated across multiple AZs.</li>
+<li><strong>Storage classes:</strong> S3 Standard, S3 Infrequent Access, S3 Glacier (archival, retrieval in minutes-hours).</li>
+<li><strong>Bucket Policies + IAM:</strong> Fine-grained access control. Supports versioning, encryption, lifecycle policies.</li>
+<li><strong>REST API:</strong> Accessed via HTTP — PUT, GET, DELETE objects.</li>
+</ul>
+
+<div class="grid2">
+<div class="card"><h3>Other Key AWS Services</h3><p><strong>VPC:</strong> Isolated virtual network. <strong>RDS:</strong> Managed relational DB. <strong>Lambda:</strong> Serverless functions. <strong>CloudFront:</strong> CDN. <strong>SQS/SNS:</strong> Messaging.</p></div>
+<div class="card"><h3>AWS Global Infrastructure</h3><p><strong>Region:</strong> Geographic area with multiple AZs. <strong>AZ (Availability Zone):</strong> Isolated data centers within a region. <strong>Edge Locations:</strong> CDN endpoints worldwide.</p></div>
+</div>
+
+<h2>Google App Engine (GAE)</h2>
+<p>A fully managed <strong>PaaS</strong> platform for deploying web applications. Developers focus on code, not infrastructure.</p>
+<ul>
+<li><strong>Standard Environment:</strong> Sandboxed runtime (Python, Java, Go, PHP). Auto-scales to zero. Free tier. Restricted — no custom libraries.</li>
+<li><strong>Flexible Environment:</strong> Docker containers on GCE VMs. Any language/library. Scales to minimum 1 instance.</li>
+<li><strong>Automatic Scaling:</strong> Scales based on request rate, CPU, memory — no manual configuration.</li>
+<li><strong>Datastore:</strong> NoSQL database (now Cloud Firestore). Highly scalable, eventual consistency.</li>
+<li><strong>Task Queues:</strong> Background jobs outside request/response cycle.</li>
+<li><strong>Memcache:</strong> High-speed in-memory key-value cache.</li>
+</ul>
+<div class="success">GAE advantage: Zero infrastructure management. Ideal for startups that want to scale fast without DevOps overhead.</div>
+
+<h2>Microsoft Azure</h2>
+<p>Microsoft's cloud platform — strongest in enterprise/hybrid scenarios and .NET ecosystem.</p>
+<table>
+<tr><th>Service</th><th>Description</th><th>AWS Equivalent</th></tr>
+<tr><td>Azure VMs</td><td>IaaS virtual machines, Windows/Linux</td><td>EC2</td></tr>
+<tr><td>Azure Blob Storage</td><td>Object storage in containers</td><td>S3</td></tr>
+<tr><td>Azure App Service</td><td>Managed PaaS for web apps</td><td>Elastic Beanstalk</td></tr>
+<tr><td>Azure SQL Database</td><td>Managed relational DB (SQL Server)</td><td>RDS</td></tr>
+<tr><td>Azure AD</td><td>Identity and access management</td><td>IAM + Cognito</td></tr>
+<tr><td>Azure DevOps</td><td>CI/CD, repos, pipelines, boards</td><td>CodePipeline + GitHub</td></tr>
+<tr><td>Azure Kubernetes (AKS)</td><td>Managed Kubernetes cluster</td><td>EKS</td></tr>
+</table>
+
+<h2>Building Private/Hybrid Clouds with Open Source</h2>
+<div class="grid2">
+<div class="card"><h3>OpenStack</h3><p>Most popular open-source cloud platform. Components: Nova (compute), Swift (object storage), Neutron (networking), Glance (image service), Keystone (identity).</p></div>
+<div class="card"><h3>CloudStack</h3><p>Apache project for deploying IaaS clouds. Simpler than OpenStack. Used by large cloud providers (Citrix, Zynga).</p></div>
+<div class="card"><h3>Eucalyptus</h3><p>Open-source private cloud compatible with AWS API — hybrid clouds using same tools as AWS.</td></div>
+<div class="card"><h3>OpenNebula</h3><p>Cloud management platform — manage VMs across multiple hypervisors. Good for HPC/research.</p></div>
+</div>
+
+<h2>Web Service Deployment: Inside vs. Outside Cloud</h2>
+<div class="grid2">
+<div class="card"><h3>Inside Cloud (Internal)</h3><p>Services within a VPC. Private IPs, no internet exposure. Access via bastion host or VPN. Low latency, secure. E.g., internal microservices, databases.</p></div>
+<div class="card"><h3>Outside Cloud (External)</h3><p>Public-facing services via load balancers, public IPs, CDN. DNS resolves to cloud endpoints. SSL termination at load balancer. E.g., web frontends, public APIs.</p></div>
+</div>
+</div>
+
+<!-- SECTION 5: MapReduce & HDFS -->
+<div class="section" id="s5">
+<div class="progress"><div class="progress-bar" style="width:66%"></div></div>
+<h1>MapReduce, HDFS & GFS</h1>
+<div class="subtitle">Parallel data processing and distributed file systems that power big data in the cloud.</div>
+
+<h2>MapReduce Programming Model</h2>
+<p>MapReduce is a programming model for processing large datasets in parallel across a cluster. Introduced by Google (2004), implemented in Hadoop.</p>
+
+<h3>Two-Phase Processing</h3>
+<div class="grid2">
+<div class="card"><h3>Map Phase</h3><p>Input data split into chunks. Each chunk processed by a mapper function producing (key, value) pairs. Runs in parallel across all nodes.</p></div>
+<div class="card"><h3>Reduce Phase</h3><p>All values for same key collected (shuffle & sort), then reducer function combines them into final output.</p></div>
+</div>
+
+<div class="tip">Classic example: Word Count. Map emits (word, 1) for each word. Reduce sums values for each word key → (word, total_count).</div>
+
+<h3>Full Pipeline</h3>
+<ul>
+<li><strong>Input Splits:</strong> Input data divided into fixed-size chunks (default 128MB in Hadoop).</li>
+<li><strong>Map:</strong> Each split processed by one mapper → emits intermediate (k,v) pairs.</li>
+<li><strong>Combiner:</strong> Optional local reducer — reduces data before network transfer (mini-reduce on mapper node).</li>
+<li><strong>Shuffle & Sort:</strong> Framework groups all values by key, sorts by key, sends to correct reducer.</li>
+<li><strong>Reduce:</strong> Reducer processes all values for a key, writes output to HDFS.</li>
+</ul>
+
+<h3>MapReduce Extensions for Cloud</h3>
+<ul>
+<li><strong>Hadoop:</strong> Open-source MapReduce + HDFS. Most widely deployed batch processing framework.</li>
+<li><strong>Hive:</strong> SQL-like queries (HQL) compiled to MapReduce jobs. Data warehouse on Hadoop.</li>
+<li><strong>Pig:</strong> Scripting language (Pig Latin) for data flow — compiled to MapReduce.</li>
+<li><strong>Spark:</strong> In-memory computation — 100x faster than MapReduce for iterative jobs (ML, graph processing). Uses RDDs (Resilient Distributed Datasets).</li>
+<li><strong>Flink:</strong> Stream processing with batch support. True event-at-a-time processing.</li>
+</ul>
+
+<h2>HDFS — Hadoop Distributed File System</h2>
+<p>Designed for storing very large files (GB-TB) reliably across commodity hardware clusters.</p>
+
+<h3>Architecture Components</h3>
+<div class="grid2">
+<div class="card"><h3>NameNode (Master)</h3><p>Stores file system metadata (namespace, block locations). Single point of coordination. Does NOT store actual data. Has a Secondary NameNode for checkpointing.</p></div>
+<div class="card"><h3>DataNode (Workers)</h3><p>Stores actual data blocks. Sends heartbeats and block reports to NameNode. Handles read/write requests from clients.</p></div>
+</div>
+
+<h3>Key Design Principles</h3>
+<ul>
+<li><strong>Block size:</strong> Default 128MB (Hadoop 2+). Large blocks reduce NameNode metadata overhead.</li>
+<li><strong>Replication:</strong> Default 3 replicas per block. Placement: 1st replica local, 2nd on different rack, 3rd on same rack as 2nd (rack awareness).</li>
+<li><strong>Write-once, read-many:</strong> Files are immutable after writing — optimized for sequential reads, not random writes.</li>
+<li><strong>Fault tolerance:</strong> NameNode detects failed DataNodes via missing heartbeats, re-replicates blocks automatically.</li>
+<li><strong>Data locality:</strong> MapReduce tasks scheduled on nodes that hold the required data — reduces network I/O.</li>
+</ul>
+
+<h2>GFS — Google File System</h2>
+<p>GFS is the proprietary distributed file system that inspired HDFS. Key design decisions based on Google's workloads:</p>
+<table>
+<tr><th>Feature</th><th>GFS Design Choice</th></tr>
+<tr><td>Chunk size</td><td>64MB — reduces master metadata, enables sustained throughput</td></tr>
+<tr><td>Master</td><td>Single master holds all metadata in memory — fast lookups</td></tr>
+<tr><td>Replication</td><td>3 replicas, primary replica handles mutations</td></tr>
+<tr><td>Consistency</td><td>Relaxed — concurrent writes may result in undefined regions (acceptable for logs/appends)</td></tr>
+<tr><td>Atomic append</td><td>Record append operation is atomic — multiple clients can append concurrently</td></tr>
+<tr><td>Snapshot</td><td>Copy-on-write snapshot of files/directories — near-instantaneous</td></tr>
+</table>
+
+<h3>GFS vs HDFS Comparison</h3>
+<div class="grid2">
+<div class="card"><h3>GFS (Google)</h3><p>Proprietary. 64MB chunks. More flexible consistency model. Designed for Google's internal workloads (web crawl, indexing).</p></div>
+<div class="card"><h3>HDFS (Apache)</h3><p>Open-source GFS clone. 128MB blocks. Stricter consistency. YARN resource manager. Ecosystem (Hive, Spark, HBase).</p></div>
+</div>
+<div class="warn">Exam note: Both GFS and HDFS use a single master/NameNode — this is a single point of failure (addressed by HA NameNode in later Hadoop versions).</div>
+</div>
+
+<!-- SECTION 6: Security -->
+<div class="section" id="s6">
+<div class="progress"><div class="progress-bar" style="width:77%"></div></div>
+<h1>Cloud Security</h1>
+<div class="subtitle">Vulnerability issues, threats, and security at application, data, VM, and infrastructure levels.</div>
+
+<h2>Cloud Security Threat Landscape</h2>
+<div class="grid3">
+<div class="card"><h3><span class="tag tag-r">Data Breaches</span></h3><p>Unauthorized access to sensitive tenant data. Often via misconfigured storage (public S3 buckets) or stolen credentials.</p></div>
+<div class="card"><h3><span class="tag tag-r">Insecure APIs</span></h3><p>Cloud management APIs are exposed to internet. Vulnerabilities → full control of cloud resources.</p></div>
+<div class="card"><h3><span class="tag tag-r">Account Hijacking</span></h3><p>Phishing, credential stuffing, brute force. Attacker gains access to cloud account.</p></div>
+<div class="card"><h3><span class="tag tag-r">Insider Threats</span></h3><p>Malicious or negligent cloud provider employees with privileged access to physical/virtual infrastructure.</p></div>
+<div class="card"><h3><span class="tag tag-r">APT</span></h3><p>Advanced Persistent Threats — nation-state actors targeting cloud infrastructure for espionage.</p></div>
+<div class="card"><h3><span class="tag tag-r">DoS/DDoS</span></h3><p>Overwhelming cloud services with traffic. Economic DoS: trigger massive auto-scaling costs.</p></div>
+</div>
+
+<h2>Application-Level Security</h2>
+<ul>
+<li><strong>OWASP Top 10:</strong> SQL Injection, XSS, Broken Authentication, CSRF, Insecure Deserialization — most common web app vulnerabilities.</li>
+<li><strong>WAF (Web Application Firewall):</strong> Filters/monitors HTTP traffic — blocks SQLi, XSS, CSRF at the application layer.</li>
+<li><strong>Input Validation:</strong> All user input must be sanitized/validated server-side.</li>
+<li><strong>Secure Coding:</strong> Principle of least privilege, avoid hardcoded credentials, use parameterized queries.</li>
+<li><strong>API Security:</strong> Rate limiting, OAuth 2.0/JWT authentication, input validation, TLS 1.3.</li>
+<li><strong>Penetration Testing:</strong> Authorized simulated attacks to find vulnerabilities before attackers do.</li>
+</ul>
+
+<h2>Data-Level Security</h2>
+<div class="grid2">
+<div class="card"><h3>Encryption at Rest</h3><p>Data encrypted on disk — AES-256. Key management is critical (HSM, AWS KMS). Protects stolen/decommissioned drives.</p></div>
+<div class="card"><h3>Encryption in Transit</h3><p>TLS/SSL for all data movement. Prevents MITM attacks. Use TLS 1.2+ (disable older versions).</p></div>
+<div class="card"><h3>Data Masking</h3><p>Replace sensitive data with masked values in non-production environments (dev, testing).</p></div>
+<div class="card"><h3>Data Loss Prevention (DLP)</h3><p>Policies that detect and prevent unauthorized transfer of sensitive data outside the organization.</p></div>
+</div>
+<ul>
+<li><strong>Database security:</strong> Encryption, access control, audit logging, SQL injection prevention.</li>
+<li><strong>Key Management:</strong> Central KMS (Key Management Service) — rotate keys, enforce separation of duties.</li>
+<li><strong>Data Residency:</strong> GDPR/regulatory requirements — control where data physically lives.</li>
+</ul>
+
+<h2>Virtual Machine-Level Security</h2>
+<ul>
+<li><strong>VM Isolation:</strong> Hypervisor must enforce strict isolation — one VM must not read/write another VM's memory.</li>
+<li><strong>VM Escape:</strong> Attacker exploits hypervisor bug to break out of guest VM into host. Highly severe — affects all co-located VMs.</li>
+<li><strong>Side-Channel Attacks:</strong> Spectre, Meltdown, Flush+Reload — exploit CPU microarchitecture to leak data across VMs.</li>
+<li><strong>VM Image Security:</strong> Use only trusted, minimal, patched base images. Scan images for vulnerabilities (Trivy, Clair).</li>
+<li><strong>Hypervisor Hardening:</strong> Minimize attack surface — disable unused features, apply all security patches.</li>
+<li><strong>Memory Deduplication:</strong> KSM (Kernel Samepage Merging) can be a side-channel vector — consider disabling for sensitive workloads.</li>
+</ul>
+
+<h2>Infrastructure Security</h2>
+<ul>
+<li><strong>Network Segmentation:</strong> VPCs, subnets, security groups, NACLs — limit lateral movement of attackers.</li>
+<li><strong>Zero Trust Architecture:</strong> Never trust, always verify. Authenticate every request regardless of network location.</li>
+<li><strong>Physical Security:</strong> Data center access controls, surveillance, biometrics, security personnel.</li>
+<li><strong>Patch Management:</strong> Regular patching of OS, hypervisors, firmware to fix known CVEs.</li>
+<li><strong>Logging & Monitoring:</strong> CloudTrail (AWS), Azure Monitor — log all API calls, detect anomalies.</li>
+<li><strong>DDoS Protection:</strong> AWS Shield, Azure DDoS Protection — absorb volumetric attacks at the edge.</li>
+</ul>
+
+<h2>Multitenancy Security Issues</h2>
+<div class="danger">Critical concern: In multi-tenant clouds, security failures can compromise ALL tenants on shared infrastructure.</div>
+<ul>
+<li><strong>Cross-tenant data leakage:</strong> Misconfigured access controls or hypervisor bugs exposing one tenant's data to another.</li>
+<li><strong>Shared hardware risks:</strong> Side-channel attacks exploit shared CPU caches across tenant boundaries.</li>
+<li><strong>Noisy security neighbor:</strong> Tenant's security misconfiguration (open ports, infected VMs) creates risk for neighbors.</li>
+<li><strong>Regulatory conflicts:</strong> Different tenants have different compliance requirements on same infrastructure.</li>
+</ul>
+</div>
+
+<!-- SECTION 7: IDS & SecaaS -->
+<div class="section" id="s7">
+<div class="progress"><div class="progress-bar" style="width:88%"></div></div>
+<h1>IDS & Security-as-a-Service</h1>
+<div class="subtitle">Intrusion Detection Systems (host-based and network-based) and cloud-delivered security services.</div>
+
+<h2>Intrusion Detection Systems (IDS)</h2>
+<p>An IDS monitors network traffic or system activity for signs of malicious activity or policy violations and generates alerts.</p>
+
+<div class="grid2">
+<div class="card"><h3>IDS vs IPS</h3><p><strong>IDS (Detection):</strong> Passive — monitors and alerts. No blocking.<br><strong>IPS (Prevention):</strong> Active — detects AND blocks malicious traffic inline.</p></div>
+<div class="card"><h3>Detection Methods</h3><p><strong>Signature-based:</strong> Match against known attack patterns. Low false positives, misses zero-days.<br><strong>Anomaly-based:</strong> Detects deviations from baseline. Catches new attacks, higher false positives.</p></div>
+</div>
+
+<h2>Host-Based IDS (HIDS)</h2>
+<p>Runs on individual hosts/VMs monitoring local activity:</p>
+<ul>
+<li><strong>What it monitors:</strong> System calls, file integrity, log files, registry changes, user activity, process creation.</li>
+<li><strong>File Integrity Monitoring (FIM):</strong> Detects unauthorized changes to critical OS files (e.g., OSSEC, Tripwire).</li>
+<li><strong>Log Analysis:</strong> Parses system logs, application logs for suspicious patterns.</li>
+<li><strong>Rootkit Detection:</strong> Identifies malicious processes/drivers hidden from OS.</li>
+<li><strong>Pros:</strong> Deep visibility into host activity, works for encrypted traffic, detects insider threats.</li>
+<li><strong>Cons:</strong> Resource overhead on host, attackers can tamper with logs if they gain root.</li>
+<li><strong>Examples:</strong> OSSEC, Wazuh, Tripwire, Auditd.</li>
+</ul>
+
+<h2>Network-Based IDS (NIDS)</h2>
+<p>Monitors network traffic at strategic points in the network:</p>
+<ul>
+<li><strong>What it monitors:</strong> Packet headers, payload content, traffic patterns, connection states.</li>
+<li><strong>Placement:</strong> At network perimeter (behind firewall), between segments, at core switches. Uses SPAN ports or network taps.</li>
+<li><strong>Protocol Analysis:</strong> Deep packet inspection — understands HTTP, FTP, DNS, etc. to detect attacks at protocol level.</li>
+<li><strong>Pros:</strong> Single sensor monitors many hosts, no host overhead, harder for attacker to tamper.</li>
+<li><strong>Cons:</strong> Cannot see encrypted traffic (TLS), high-speed networks may drop packets, struggles with host-level attacks.</li>
+<li><strong>Examples:</strong> Snort, Suricata, Zeek (Bro).</li>
+</ul>
+
+<table>
+<tr><th>Feature</th><th>HIDS</th><th>NIDS</th></tr>
+<tr><td>Location</td><td>On individual host/VM</td><td>On network infrastructure</td></tr>
+<tr><td>Scope</td><td>Single host</td><td>Entire network segment</td></tr>
+<tr><td>Encrypted traffic</td><td>Can analyze (after decryption)</td><td>Cannot see inside TLS</td></tr>
+<tr><td>Insider threats</td><td>Good detection</td><td>Limited detection</td></tr>
+<tr><td>Performance impact</td><td>Overhead on monitored host</td><td>No impact on hosts</td></tr>
+<tr><td>Tamper risk</td><td>Attacker can disable if root</td><td>More tamper-resistant</td></tr>
+</table>
+
+<h2>Security-as-a-Service (SecaaS)</h2>
+<p>Delivering security functions via the cloud rather than on-premises software/hardware:</p>
+<div class="grid3">
+<div class="card"><h3>IDaaS</h3><p>Identity as a Service — cloud-based authentication, SSO, MFA. E.g., Okta, Azure AD.</p></div>
+<div class="card"><h3>Email Security</h3><p>Cloud-based anti-spam, anti-phishing, sandboxing. E.g., Proofpoint, Mimecast.</p></div>
+<div class="card"><h3>Web Security</h3><p>Cloud web proxy/gateway — filter malicious URLs, enforce policies. E.g., Zscaler.</p></div>
+<div class="card"><h3>SIEM-as-a-Service</h3><p>Cloud-based Security Information & Event Management — log aggregation, correlation, alerting.</p></div>
+<div class="card"><h3>DLP-as-a-Service</h3><p>Cloud-based data loss prevention — monitor and block sensitive data exfiltration.</p></div>
+<div class="card"><h3>Vulnerability Scanning</h3><p>Cloud-based scanning for CVEs in infrastructure. E.g., Qualys, Tenable.io.</p></div>
+</div>
+
+<p>Benefits of SecaaS: No hardware/software to manage, always up-to-date threat intelligence, elastic scale, subscription pricing.</p>
+</div>
+
+<!-- SECTION 8: Trust & Identity -->
+<div class="section" id="s8">
+<div class="progress"><div class="progress-bar" style="width:100%"></div></div>
+<h1>Trust Management, Identity & Access Control</h1>
+<div class="subtitle">Establishing trust in cloud environments, managing identities, and enforcing fine-grained access controls.</div>
+
+<h2>Trust Management in Cloud</h2>
+<p>Trust management addresses how entities in a cloud system verify and rely on each other's claims and behavior.</p>
+<div class="grid2">
+<div class="card"><h3>Types of Trust</h3><p><strong>Direct Trust:</strong> Based on prior experience. <strong>Reputation-based:</strong> Based on others' feedback. <strong>Policy-based:</strong> Based on credentials and certifications (ISO 27001, SOC 2).</p></div>
+<div class="card"><h3>Trust Challenges in Cloud</h3><p>Lack of physical control, multi-jurisdictional issues, dynamic environments, shared infrastructure, third-party vendors in the supply chain.</p></div>
+</div>
+
+<h3>Trust Mechanisms</h3>
+<ul>
+<li><strong>SLA agreements:</strong> Legal contracts defining obligations and liabilities.</li>
+<li><strong>Certifications:</strong> ISO 27001, SOC 2 Type II, PCI DSS, FedRAMP — third-party audits.</li>
+<li><strong>Transparency:</strong> Providers publish security practices, audit reports (e.g., AWS Artifact).</li>
+<li><strong>Remote Attestation:</strong> Verify software/hardware state of remote systems (TPM, Intel SGX).</li>
+<li><strong>Trusted Platform Module (TPM):</strong> Hardware chip for storing cryptographic keys and measuring system integrity.</li>
+</ul>
+
+<h2>Identity Management</h2>
+<p>Identity management (IdM) involves creating, maintaining, and deleting digital identities and controlling their access to resources.</p>
+
+<h3>Key Concepts</h3>
+<div class="grid2">
+<div class="card"><h3>Authentication</h3><p><strong>Proving who you are.</strong> Factors: Something you know (password), have (token/phone), are (biometrics). MFA = 2+ factors.</p></div>
+<div class="card"><h3>Authorization</h3><p><strong>What you're allowed to do.</strong> After authentication. Policies define permissions (IAM policies, RBAC rules).</p></div>
+<div class="card"><h3>Single Sign-On (SSO)</h3><p>Authenticate once, access multiple services. Reduces password fatigue, centralizes control. E.g., SAML 2.0, OAuth 2.0 + OIDC.</p></div>
+<div class="card"><h3>Federated Identity</h3><p>Trust identity assertions from external identity providers (IdP). User authenticates with their org's IdP — no separate account needed.</p></div>
+</div>
+
+<h3>Key Protocols</h3>
+<table>
+<tr><th>Protocol</th><th>Purpose</th><th>Use Case</th></tr>
+<tr><td><strong>SAML 2.0</strong></td><td>XML-based SSO federation</td><td>Enterprise SSO, federated login between organizations</td></tr>
+<tr><td><strong>OAuth 2.0</strong></td><td>Authorization framework (delegated access)</td><td>"Login with Google" — grant app access without sharing password</td></tr>
+<tr><td><strong>OpenID Connect (OIDC)</strong></td><td>Authentication layer on top of OAuth 2.0</td><td>Verify user identity in modern web/mobile apps</td></tr>
+<tr><td><strong>LDAP/AD</strong></td><td>Directory service protocol</td><td>Enterprise user directory, on-prem identity</td></tr>
+<tr><td><strong>XACML</strong></td><td>Policy language for authorization</td><td>Fine-grained, attribute-based access control decisions</td></tr>
+</table>
+
+<h2>Access Control Techniques</h2>
+<div class="grid2">
+<div class="card"><h3>DAC — Discretionary Access Control</h3><p>Resource owner sets permissions. Users can grant access to others. E.g., Unix file permissions. Flexible but hard to manage at scale.</p></div>
+<div class="card"><h3>MAC — Mandatory Access Control</h3><p>System enforces policies based on labels (Top Secret, Secret). Users cannot override. E.g., SELinux, government systems. Very strict.</p></div>
+<div class="card"><h3>RBAC — Role-Based Access Control</h3><p>Permissions assigned to roles; users assigned to roles. Most common in enterprise cloud (AWS IAM roles). Easier administration.</p></div>
+<div class="card"><h3>ABAC — Attribute-Based Access Control</h3><p>Access based on attributes of user, resource, environment (time, location). Most flexible and fine-grained. E.g., "allow if user.dept=Finance AND resource.sensitivity=low AND time=business-hours".</p></div>
+</div>
+
+<div class="tip">Exam comparison: DAC = owner controls → most flexible. MAC = system controls → most secure. RBAC = role controls → most practical. ABAC = context controls → most fine-grained.</div>
+
+<h2>Principle of Least Privilege</h2>
+<p>Grant users/services only the minimum permissions needed to perform their tasks. Critical in cloud environments to limit blast radius of compromised credentials.</p>
+
+<h2>Cloud IAM Architecture (AWS Example)</h2>
+<ul>
+<li><strong>Users:</strong> Individual identity with long-term credentials.</li>
+<li><strong>Groups:</strong> Collection of users sharing the same permissions.</li>
+<li><strong>Roles:</strong> Temporary credentials — assumed by users, services, or cross-account access.</li>
+<li><strong>Policies:</strong> JSON documents defining allow/deny actions on resources. Attached to users, groups, or roles.</li>
+<li><strong>Resource-based policies:</strong> Attached directly to resources (S3 bucket policy) — control cross-account access.</li>
+</ul>
+
+<div class="success">Study tip: For the exam, understand the FULL security stack: application → data → VM → infrastructure → identity. Real cloud security requires all layers working together — "defense in depth".</div>
+</div>
+
+</div><!-- end content -->
+</div><!-- end wrap -->
+
+<script>
+const btns = document.querySelectorAll('.nav-btn');
+const sections = document.querySelectorAll('.section');
+function show(i){
+  btns.forEach((b,j)=>b.classList.toggle('active',j===i));
+  sections.forEach((s,j)=>s.classList.toggle('active',j===i));
+  document.querySelector('.content').scrollTop=0;
+}
+</script>
